@@ -1,0 +1,1908 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0a0a0c" />
+  <title>Johnson Muscle Forge — Leon Shen 8-Day Rotation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'] },
+          colors: {
+            obsidian: {
+              950: '#070709',
+              900: '#0c0d10',
+              800: '#14161b',
+              700: '#1e2128',
+              600: '#2a2e38',
+            },
+            gold: {
+              300: '#fde073',
+              400: '#f5c842',
+              500: '#d4af37',
+              600: '#b38b1d',
+              700: '#8a6910',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --sat: env(safe-area-inset-top, 0px);
+      --sab: env(safe-area-inset-bottom, 0px);
+    }
+    html, body {
+      background-color: #070709;
+      color: #f4f4f6;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+    }
+    .safe-top { padding-top: max(12px, var(--sat)); }
+    .safe-bottom { padding-bottom: max(12px, var(--sab)); }
+    .nav-spacer { padding-bottom: calc(92px + var(--sab)); }
+    .gold-gradient {
+      background: linear-gradient(135deg, #f5c842 0%, #d4af37 55%, #b38b1d 100%);
+    }
+    .gold-text-gradient {
+      background: linear-gradient(135deg, #fde073 0%, #d4af37 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    /* Hide number input spinners */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] { -moz-appearance: textfield; }
+    .set-done {
+      background-color: rgba(212, 175, 55, 0.12) !important;
+      border-color: rgba(212, 175, 55, 0.35) !important;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-track { background: #0c0d10; }
+    ::-webkit-scrollbar-thumb { background: #2a2e38; border-radius: 9999px; }
+  </style>
+</head>
+<body class="min-h-screen bg-obsidian-950 text-zinc-100 antialiased selection:bg-gold-500/30">
+
+  <!-- ==================== TOP HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-obsidian-950/90 backdrop-blur-xl border-b border-obsidian-700/80 safe-top">
+    <div class="max-w-lg mx-auto px-4 pb-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <!-- Forged Gold Emblem -->
+        <div class="w-9 h-9 rounded-xl gold-gradient flex items-center justify-center shadow-lg shadow-gold-500/20 shrink-0">
+          <svg class="w-5 h-5 text-obsidian-950" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.57 14.86L22 13.43 20.57 12 17 15.57 8.43 7 12 3.43 10.57 2 9.14 3.43 7.71 2 5.57 4.14 4.14 2.71 2.71 4.14l1.43 1.43L2 7.71l1.43 1.43L2 10.57 3.43 12 7 8.43 15.57 17 12 20.57 13.43 22l1.43-1.43L16.29 22l2.14-2.14 1.43 1.43 1.43-1.43-1.43-1.43L22 16.29z"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="text-[10px] font-extrabold tracking-[0.18em] uppercase text-gold-400 truncate">Johnson Muscle Forge</div>
+          <div id="header-subtitle" class="text-sm font-bold text-white truncate">Leon Shen • 8-Day Rotation</div>
+        </div>
+      </div>
+
+      <!-- Rotation Pill & Sync Indicator -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btn-open-rotation-modal" class="px-2.5 py-1.5 rounded-xl bg-obsidian-800 border border-gold-500/40 text-xs font-bold text-gold-300 flex items-center gap-1.5 active:scale-95 transition">
+          <span id="header-rot-badge">Rot 1 • D1</span>
+          <svg class="w-3.5 h-3.5 text-gold-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Sticky Rest / Mobility Timer Bar -->
+    <div id="timer-bar" class="max-w-lg mx-auto px-4 pb-2.5">
+      <div class="rounded-2xl bg-obsidian-800/95 border border-obsidian-700 px-3 py-2 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <button id="btn-timer-toggle" class="w-8 h-8 rounded-xl bg-obsidian-700 text-gold-400 flex items-center justify-center active:scale-95 transition" aria-label="Toggle timer">
+            <svg id="icon-timer-play" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <svg id="icon-timer-pause" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+          </button>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span id="timer-display" class="text-base font-extrabold tabular-nums text-white tracking-tight">00:00</span>
+              <span id="timer-label" class="text-[10px] font-semibold uppercase tracking-wider text-zinc-400">Rest Timer</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <button onclick="adjustTimer(-15)" class="px-2 py-1 rounded-lg bg-obsidian-700 text-[11px] font-bold text-zinc-300 active:scale-95">-15s</button>
+          <button onclick="adjustTimer(15)" class="px-2 py-1 rounded-lg bg-obsidian-700 text-[11px] font-bold text-zinc-300 active:scale-95">+15s</button>
+          <button id="btn-timer-expand" class="px-2.5 py-1 rounded-lg bg-gold-500/15 border border-gold-500/30 text-[11px] font-bold text-gold-300 active:scale-95">Presets</button>
+        </div>
+      </div>
+
+      <!-- Expandable Presets Drawer -->
+      <div id="timer-presets-drawer" class="hidden mt-2 p-2.5 rounded-2xl bg-obsidian-800 border border-obsidian-700 space-y-2.5">
+        <div class="grid grid-cols-6 gap-1.5">
+          <button onclick="startTimer(15, 'Rest-Pause')" class="py-2 rounded-xl bg-obsidian-700 hover:bg-gold-500/20 text-xs font-bold text-amber-300 active:scale-95">15s<span class="block text-[9px] font-medium text-zinc-400">RP</span></button>
+          <button onclick="startTimer(45, 'Stretch Hold')" class="py-2 rounded-xl bg-obsidian-700 hover:bg-gold-500/20 text-xs font-bold text-sky-300 active:scale-95">45s<span class="block text-[9px] font-medium text-zinc-400">Hold</span></button>
+          <button onclick="startTimer(60, 'Rest 60s')" class="py-2 rounded-xl bg-obsidian-700 hover:bg-gold-500/20 text-xs font-bold text-zinc-100 active:scale-95">60s<span class="block text-[9px] font-medium text-zinc-400">Iso</span></button>
+          <button onclick="startTimer(90, 'Rest 90s')" class="py-2 rounded-xl bg-obsidian-700 hover:bg-gold-500/20 text-xs font-bold text-zinc-100 active:scale-95">90s<span class="block text-[9px] font-medium text-zinc-400">Work</span></button>
+          <button onclick="startTimer(120, 'Rest 2:00')" class="py-2 rounded-xl bg-obsidian-700 hover:bg-gold-500/20 text-xs font-bold text-gold-300 active:scale-95">2:00<span class="block text-[9px] font-medium text-zinc-400">Big</span></button>
+          <button onclick="startTimer(180, 'Rest 3:00')" class="py-2 rounded-xl bg-obsidian-700 hover:bg-gold-500/20 text-xs font-bold text-gold-400 active:scale-95">3:00<span class="block text-[9px] font-medium text-zinc-400">Top</span></button>
+        </div>
+        <div class="flex items-center justify-between pt-1 border-t border-obsidian-700/80">
+          <label class="flex items-center gap-2 text-xs text-zinc-300 font-medium cursor-pointer">
+            <input id="toggle-auto-timer" type="checkbox" checked class="w-4 h-4 accent-gold-500 rounded" />
+            Auto-start 90s timer when checking off a working set
+          </label>
+          <button onclick="resetTimer()" class="text-[11px] font-bold text-zinc-400 hover:text-white px-2 py-1">Reset</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main id="app-main" class="max-w-lg mx-auto px-4 pt-3 nav-spacer">
+    <!-- Views are rendered dynamically into these containers -->
+    <section id="view-workout" class="space-y-4"></section>
+    <section id="view-schedule" class="hidden space-y-4"></section>
+    <section id="view-history" class="hidden space-y-4"></section>
+    <section id="view-guide" class="hidden space-y-4"></section>
+  </main>
+
+  <!-- ==================== BOTTOM NAVIGATION ==================== -->
+  <nav class="fixed bottom-0 inset-x-0 z-40 bg-obsidian-900/95 backdrop-blur-xl border-t border-obsidian-700/80 safe-bottom">
+    <div class="max-w-lg mx-auto grid grid-cols-4 px-2 pt-2">
+      <button data-tab="workout" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-gold-400 transition">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h2l1-4 4 12 3-8 2 4h6"/></svg>
+        <span class="text-[10px] font-bold mt-0.5">Workout</span>
+      </button>
+      <button data-tab="schedule" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-zinc-400 transition">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        <span class="text-[10px] font-bold mt-0.5">Schedule</span>
+      </button>
+      <button data-tab="history" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-zinc-400 transition">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span class="text-[10px] font-bold mt-0.5">History</span>
+      </button>
+      <button data-tab="guide" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-zinc-400 transition">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        <span class="text-[10px] font-bold mt-0.5">Guide</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== ROTATION & DAY MODAL ==================== -->
+  <div id="modal-rotation" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="w-full max-w-md rounded-3xl bg-obsidian-800 border border-obsidian-600 p-5 space-y-5 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-white">Rotation & Day Settings</h3>
+        <button onclick="closeModal('modal-rotation')" class="w-8 h-8 rounded-full bg-obsidian-700 text-zinc-400 flex items-center justify-center">✕</button>
+      </div>
+
+      <div class="space-y-2">
+        <label class="text-xs font-bold uppercase tracking-wider text-zinc-400">Current Rotation #</label>
+        <div class="flex items-center gap-3">
+          <button onclick="stepRotation(-1)" class="w-12 h-12 rounded-2xl bg-obsidian-700 text-xl font-bold text-white active:scale-95">−</button>
+          <div class="flex-1 text-center py-2.5 rounded-2xl bg-obsidian-900 border border-obsidian-700">
+            <span id="modal-rot-val" class="text-2xl font-black text-gold-400">1</span>
+            <span id="modal-rot-ramp-note" class="block text-[11px] font-semibold text-zinc-400">Base Volume (Rotations 1–2)</span>
+          </div>
+          <button onclick="stepRotation(1)" class="w-12 h-12 rounded-2xl bg-obsidian-700 text-xl font-bold text-white active:scale-95">+</button>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <label class="text-xs font-bold uppercase tracking-wider text-zinc-400">Jump to Day (1–8)</label>
+        <div id="modal-day-grid" class="grid grid-cols-4 gap-2"></div>
+      </div>
+
+      <button onclick="closeModal('modal-rotation')" class="w-full py-3.5 rounded-2xl gold-gradient text-obsidian-950 font-extrabold text-sm active:scale-[0.98] transition">
+        Done
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== CONFIRM FINISH MODAL ==================== -->
+  <div id="modal-confirm" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="w-full max-w-sm rounded-3xl bg-obsidian-800 border border-obsidian-600 p-5 space-y-4 shadow-2xl">
+      <h3 id="confirm-title" class="text-lg font-extrabold text-white">Finish & Save Workout?</h3>
+      <p id="confirm-body" class="text-sm text-zinc-300 leading-relaxed"></p>
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button onclick="closeModal('modal-confirm')" class="py-3 rounded-2xl bg-obsidian-700 text-zinc-200 font-bold text-sm active:scale-95">Cancel</button>
+        <button id="btn-confirm-ok" class="py-3 rounded-2xl gold-gradient text-obsidian-950 font-extrabold text-sm active:scale-95">Save & Next Day</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-2xl bg-obsidian-800 border border-gold-500/50 text-xs font-bold text-gold-300 shadow-xl whitespace-nowrap"></div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, getDoc, collection, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // 1. EXACT PRE-LOADED 8-DAY WORKOUT DATA (JOHNSON MUSCLE FORGE — LEON SHEN)
+    // =========================================================================
+    const MOBILITY_PROTOCOL = [
+      {
+        section: "A. RESET (~5 MIN)",
+        items: [
+          { id: "m1", name: "90/90 Breathing (feet on bench or wall)", sets: 1, detail: "5 slow breaths, 5-sec exhale", holdSec: null },
+          { id: "m2", name: "Foam Roll: Quads, Glutes, Lats, Upper Back", sets: 1, detail: "45-60s / area (home: tennis ball or skip)", holdSec: 60 }
+        ]
+      },
+      {
+        section: "B. MOBILIZE (~12 MIN)",
+        items: [
+          { id: "m3", name: "Cat-Cow", sets: 2, detail: "8 slow reps", holdSec: null },
+          { id: "m4", name: "Quadruped T-Spine Rotations", sets: 2, detail: "8 / side", holdSec: null },
+          { id: "m5", name: "World's Greatest Stretch", sets: 2, detail: "5 / side, 3-sec pause each rep", holdSec: null },
+          { id: "m6", name: "90/90 Hip Switches", sets: 2, detail: "8 / side", holdSec: null },
+          { id: "m7", name: "Hip CARs (slow hip circles)", sets: 2, detail: "5 each direction / side", holdSec: null },
+          { id: "m8", name: "Knee-to-Wall Ankle Rocks", sets: 2, detail: "10 / side", holdSec: null },
+          { id: "m9", name: "Shoulder CARs (slow arm circles)", sets: 2, detail: "5 each direction / side", holdSec: null },
+          { id: "m10", name: "Band / Towel Pass-Throughs", sets: 2, detail: "10 reps", holdSec: null }
+        ]
+      },
+      {
+        section: "C. LENGTHEN (~12 MIN)",
+        items: [
+          { id: "m11", name: "Couch Stretch (hip flexors & quads)", sets: 2, detail: "45s / side", holdSec: 45 },
+          { id: "m12", name: "Pigeon Stretch", sets: 2, detail: "45s / side", holdSec: 45 },
+          { id: "m13", name: "Elevated Hamstring Stretch", sets: 2, detail: "45s / side", holdSec: 45 },
+          { id: "m14", name: "Doorway / Bench Pec Stretch", sets: 2, detail: "30s / side", holdSec: 30 },
+          { id: "m15", name: "Child's Pose w/ Lat Reach", sets: 2, detail: "30s / side", holdSec: 30 },
+          { id: "m16", name: "Deep Squat Hold (hold a rack or doorframe)", sets: 2, detail: "45-60s", holdSec: 60 }
+        ]
+      }
+    ];
+
+    const TRAINING_PLAN = {
+      1: {
+        day: 1,
+        title: "Back & Rear Delts",
+        focus: "Width Focus",
+        isMobility: false,
+        baseSets: 18,
+        exercises: [
+          {
+            id: "d1_e1",
+            name: "Neutral-Grip Lat Pulldown",
+            scheme: "2 warm-up, 1 top set (6-8), 1 back-off (10-12) + drop set",
+            cues: "Full stretch at top, drive elbows down to ribs.",
+            rot3ExtraBO: true,
+            stop1Short: false,
+            sets: [
+              { type: "WU", target: "10-12" },
+              { type: "WU", target: "8-10" },
+              { type: "TOP", target: "6-8" },
+              { type: "DROP", target: "10-12 + drop" }
+            ]
+          },
+          {
+            id: "d1_e2",
+            name: "Wide-Grip Pull-ups",
+            scheme: "To failure (assisted if under 6 reps)",
+            cues: "Assisted if under 6 reps. Full hang to chin over bar.",
+            rot3ExtraBO: true,
+            stop1Short: false,
+            sets: [
+              { type: "WORK", target: "To failure" },
+              { type: "WORK", target: "To failure" }
+            ]
+          },
+          {
+            id: "d1_e3",
+            name: "Hammer Strength Low Row",
+            scheme: "1 warm-up, 1 top set (6-8), 1 rest-pause set (10-12)",
+            cues: "Rest-pause: failure, 15s rest, go again, 15s rest, go again.",
+            rot3ExtraBO: false,
+            stop1Short: false,
+            sets: [
+              { type: "WU", target: "10-12" },
+              { type: "TOP", target: "6-8" },
+              { type: "RP", target: "10-12" }
+            ]
+          },
+          {
+            id: "d1_e4",
+            name: "Seated Single-Arm Cable Row",
+            scheme: "8-10/side, to failure",
+            cues: "Keep torso stacked, pull elbow toward hip.",
+            rot3ExtraBO: false,
+            stop1Short: false,
+            sets: [
+              { type: "WORK", target: "8-10/side" },
+              { type: "WORK", target: "8-10/side" },
+              { type: "WORK", target: "8-10/side" }
+            ]
+          },
+          {
+            id: "d1_e5",
+            name: "Straight-Arm Cable Pulldown",
+            scheme: "10-12, then 10-12 w/ double drop",
+            cues: "Slight hinge, sweep bar to thighs with lats.",
+            rot3ExtraBO: false,
+            stop1Short: false,
+            sets: [
+              { type: "WORK", target: "10-12" },
+              { type: "2xDROP", target: "10-12 + 2x drop" }
+            ]
+          },
+          {
+            id: "d1_e6",
+            name: "Reverse Pec Dec (Rear Delts)",
+            scheme: "15-20 + partials to failure",
+            cues: "Sweep wide, keep traps down; finish with lengthened partials.",
+            rot3ExtraBO: false,
+            stop1Short: false,
+            sets: [
+              { type: "PART", target: "15-20 + partials" },
+              { type: "PART", target: "15-20 + partials" }
+            ]
+          },
+          {
+            id: "d1_e7",
+            name: "DB Preacher Curl",
+            scheme: "8-10 to failure, 3-sec negative",
+            cues: "3-sec negative on every rep. Control the bottom stretch.",
+            rot3ExtraBO: false,
+            stop1Short: false,
+            sets: [
+              { type: "WORK", target: "8-10 (3s neg)" },
+              { type: "WORK", target: "8-10 (3s neg)" }
+            ]
+          }
+        ]
+      },
+      2: {
+        day: 2,
+        title: "Hamstrings & Glutes",
+        focus: "Hamstring Focus",
+        isMobility: false,
+        baseSets: 21,
+        exercises: [
+          {
+            id: "d2_e1",
+            name: "Seated Hamstring Curls",
+            scheme: "2 warm-up, 1 top set (8-10), 1 back-off (10-12) + partials",
+            cues: "Lock lap pad tight; finish back-off with stretched partials.",
+            rot3ExtraBO: true,
+            stop1Short: false,
+            sets: [
+              { type: "WU", target: "12-15" },
+              { type: "WU", target: "10-12" },
+              { type: "TOP", target: "8-10" },
+              { type: "PART", target: "10-12 + partials" }
+            ]
+          },
+          {
+            id: "d2_e2",
+            name: "Romanian Deadlift",
+            scheme: "2 warm-up, 1 top set (6-8), 1 back-off (10-12), 3-sec negative",
+            cues: "3-sec negative. Push hips back, keep bar tight to legs.",
+            rot3ExtraBO: true,
+            stop1Short: true,
+            sets: [
+              { type: "WU", target: "10" },
+              { type: "WU", target: "8" },
+              { type: "TOP", target: "6-8 (3s neg)" },
+              { type: "BO", target: "10-12 (3s neg)" }
+            ]
+          },
+          {
+            id: "d2_e3",
+            name: "Hip Thrust",
+            scheme: "1 warm-up, 1 top set (8-10), 1 back-off (10-12), 1 rest-pause (12-15)",
+            cues: "Tuck chin, posterior pelvic tilt at lockout.",
+            rot3ExtraBO: false,
+            stop1Short: false,
+            sets: [
+              { type: "WU", target: "10-12" },
+              { type: "TOP", target: "8-10" },
+              { type: "BO", target: "10-12" },
+              { type: "RP", target: "12-15" }
+            ]
+          },
+          {
+            id: "d2_e4",
+            name: "Lying Hamstring Curls",
+            scheme: "8-10, 8-10, then 8-10 w/ double drop",
+            cues: "Keep hips pressed into pad; no lower-back arching.",
+            rot3ExtraBO: false,
+            stop1Short: false,
+            sets: [
+              { type: "WORK", target: "8-10" },
+              { type: "WORK", target: "8-10" },
+              { type: "2xDROP", target: "8-10 + 2x drop" }
+            ]
+          },
+          {
+            id: "d2_e5",
+            name: "45° Back Extension",
+            scheme: "12-15 to failure, round upper back to bias hamstrings",
+            cues: "Round upper back to bias hamstrings & glutes.",
+            rot3ExtraBO: false,
+            stop1Short: false,
+            sets: [
+              { type: "WORK", target: "12-15" },
+              { type: "WORK", target: "12-15" }
+            ]
+          },
+          {
+            id: "d2_e6",
+            name: "Quad Extensions",
+            scheme: "12-15, then 12-15 w/ drop set",
+            cues: "Full squeeze at top, controlled eccentric.",
+            rot3ExtraBO: false,
+            stop1Short: false,
+            sets: [
+              { type: "WORK", target: "12-15" },
+              { type: "DROP", target: "12-15 + drop" }
+            ]
+          },
+          {
+            id: "d2_e7",
+            name: "Standing Calf Raises",
+            scheme: "12-15 to failure, 2-sec stretch",
+            cues: "2-sec pause in deep bottom stretch on every rep.",
+            rot3ExtraBO: false,
+            stop1Short: false,
+            sets: [
+              { type: "WORK", target: "12-15 (2s stretch)" },
+              { type: "WORK", target: "12-15 (2s stretch)" }
+            ]
+          }
+        ]
+      },
+      3: {
+        day: 3,
+        title: "Chest, Delts & Glutes",
+        focus: "Push + Glute Pump",
+        isMobility: false,
+        baseSets: 20,
+        exercises: [
+          {
+            id: "d3_e1",
+            name: "Smith Incline Press (30°)",
+            scheme: "2 warm-up, 1 top set (6-8), 1 back-off (10-12)",
+            cues: "Control down to upper chest, drive through clavicular pecs.",
+            rot3ExtraBO: false,
+            stop1Short: false,
+            sets: [
+              { type: "WU", target: "10-12" },
+              { type: "WU", target: "8" },
+              { type: "TOP", target: "6-8" },
+              { type: "BO", target: "10-12" }
+            ]
+          },
+          {
+            id: "d3_e2",
+            name: "Hammer Strength Chest Press",
+            scheme: "1 warm-up, 1 top set (6-8), 1 rest-pause set (10-12)",
+            cues: "Keep scapulae pinned back; full RP sequence on set 3.",
+            rot3ExtraBO: false,
+            stop1Short: false,
+            sets: [
+              { type: "WU", target: "10" },
+              { type: "TOP", target: "6-8" },
+              { type: "RP", target: "10-12" }
+            ]
+          },
+          {
+            id: "d3_e3",
+            name: "Pec Dec Flys",
+            scheme: "10-12, then 10-12 w/ double drop",
+            cues: "Deep stretch, bring inner elbows together.",
+            rot3ExtraBO: false,
+            stop1Short: false,
+            sets: [
+              { type: "WORK", target: "10-12" },
+              { type: "2xDROP", target: "10-12 + 2x drop" }
+            ]
+          },
+          {
+            id: "d3_e4",
+            name: "DB Lateral Raises",
+            scheme: "12-15, double drop on last set",
+            cues: "Lead with elbows slightly forward in scapular plane.",
+            rot3ExtraBO: false,
+            stop1Short: false,
+            sets: [
+              { type: "WORK", target: "12-15" },
+              { type: "WORK", target: "12-15" },
+              { type: "2xDROP", target: "12-15 + 2x drop" }
+            ]
+          },
+          {
+            id: "d3_e5",
+            name: "Straight-Bar Cable Pressdowns",
+            scheme: "8-10 to failure",
+            cues: "Elbows pinned to sides, full lockout.",
+            rot3ExtraBO: false,
+            stop1Short: false,
+            sets: [
+              { type: "WORK", target: "8-10" },
+              { type: "WORK", target: "8-10" }
+            ]
+          },
+          {
+            id: "d3_e6",
+            name: "Cable Glute Kickbacks",
+            scheme: "12-15/side to failure, 1-sec squeeze",
+            cues: "1-sec peak glute squeeze; keep lower back neutral.",
+            rot3ExtraBO: false,
+            stop1Short: false,
+            sets: [
+              { type: "WORK", target: "12-15/side (1s sqz)" },
+              { type: "WORK", target: "12-15/side (1s sqz)" }
+            ]
+          },
+          {
+            id: "d3_e7",
+            name: "Hip Abduction Machine",
+            scheme: "15-20, lean forward + partials to failure",
+            cues: "Lean forward slightly to bias upper glutes; finish with partials.",
+            rot3ExtraBO: false,
+            stop1Short: false,
+            sets: [
+              { type: "PART", target: "15-20 + partials" },
+              { type: "PART", target: "15-20 + partials" }
+            ]
+          },
+          {
+            id: "d3_e8",
+            name: "Captain's Chair Knee Raises",
+            scheme: "To failure",
+            cues: "Curl pelvis up toward ribs; avoid swinging.",
+            rot3ExtraBO: false,
+            stop1Short: false,
+            sets: [
+              { type: "WORK", target: "To failure" },
+              { type: "WORK", target: "To failure" }
+            ]
+          }
+        ]
+      },
+      4: {
+        day: 4,
+        title: "Rest & Mobility",
+        focus: "Mobility Protocol (~30 min)",
+        isMobility: true,
+        baseSets: 16,
+        mobility: MOBILITY_PROTOCOL
+      },
+      5: {
+        day: 5,
+        title: "Back & Rear Delts",
+        focus: "Thickness Focus",
+        isMobility: false,
+        baseSets: 19,
+        exercises: [
+          {
+            id: "d5_e1",
+            name: "Chest-Supported Row",
+            scheme: "2 warm-up, 1 top set (6-8), 1 back-off (10-12)",
+            cues: "Keep chest glued to pad; retract and squeeze mid-back.",
+            rot3ExtraBO: true,
+            stop1Short: false,
+            sets: [
+              { type: "WU", target: "10-12" },
+              { type: "WU", target: "8" },
+              { type: "TOP", target: "6-8" },
+              { type: "BO", target: "10-12" }
+            ]
+          },
+          {
+            id: "d5_e2",
+            name: "Cable Seated Row",
+            scheme: "1 warm-up, 1 top set (8-10), 1 rest-pause set (10-12)",
+            cues: "Controlled protraction at stretch, drive elbows back.",
+            rot3ExtraBO: true,
+            stop1Short: false,
+            sets: [
+              { type: "WU", target: "10-12" },
+              { type: "TOP", target: "8-10" },
+              { type: "RP", target: "10-12" }
+            ]
+          },
+          {
+            id: "d5_e3",
+            name: "Close-Grip Lat Pulldown",
+            scheme: "1 warm-up, 1 top set (8-10), 1 back-off (10-12) w/ double drop",
+            cues: "Pull handle to upper sternum; full lat stretch at top.",
+            rot3ExtraBO: false,
+            stop1Short: false,
+            sets: [
+              { type: "WU", target: "10-12" },
+              { type: "TOP", target: "8-10" },
+              { type: "2xDROP", target: "10-12 + 2x drop" }
+            ]
+          },
+          {
+            id: "d5_e4",
+            name: "DB Single-Arm Row",
+            scheme: "8-10/side to failure, pull to the hip",
+            cues: "Pull dumbbell in an arc toward the hip to bias lats.",
+            rot3ExtraBO: false,
+            stop1Short: false,
+            sets: [
+              { type: "WORK", target: "8-10/side" },
+              { type: "WORK", target: "8-10/side" }
+            ]
+          },
+          {
+            id: "d5_e5",
+            name: "Cable Pull-Through",
+            scheme: "12-15, 2-sec glute squeeze at lockout",
+            cues: "Hinge deeply, 2-sec hard glute squeeze at lockout.",
+            rot3ExtraBO: false,
+            stop1Short: false,
+            sets: [
+              { type: "WORK", target: "12-15 (2s sqz)" },
+              { type: "WORK", target: "12-15 (2s sqz)" },
+              { type: "WORK", target: "12-15 (2s sqz)" }
+            ]
+          },
+          {
+            id: "d5_e6",
+            name: "Rope Face Pulls",
+            scheme: "12-15 + drop set",
+            cues: "Pull rope apart toward forehead, externally rotate.",
+            rot3ExtraBO: false,
+            stop1Short: false,
+            sets: [
+              { type: "DROP", target: "12-15 + drop" },
+              { type: "DROP", target: "12-15 + drop" }
+            ]
+          },
+          {
+            id: "d5_e7",
+            name: "Hammer Curls",
+            scheme: "8-10 to failure",
+            cues: "Strict elbows, control the lowering phase.",
+            rot3ExtraBO: false,
+            stop1Short: false,
+            sets: [
+              { type: "WORK", target: "8-10" },
+              { type: "WORK", target: "8-10" }
+            ]
+          }
+        ]
+      },
+      6: {
+        day: 6,
+        title: "Glutes, Hams & Quads",
+        focus: "Glute Focus",
+        isMobility: false,
+        baseSets: 19,
+        exercises: [
+          {
+            id: "d6_e1",
+            name: "Lying Hamstring Curls",
+            scheme: "1 warm-up, 1 top set (8-10), 1 back-off (10-12) + drop set",
+            cues: "Pre-exhaust hamstrings; hips locked down to pad.",
+            rot3ExtraBO: true,
+            stop1Short: false,
+            sets: [
+              { type: "WU", target: "12" },
+              { type: "TOP", target: "8-10" },
+              { type: "DROP", target: "10-12 + drop" }
+            ]
+          },
+          {
+            id: "d6_e2",
+            name: "Leg Press (feet high & wide)",
+            scheme: "2 warm-up, 1 top set (8-10), 1 back-off (12-15)",
+            cues: "High & wide foot placement to maximize glute & adductor load.",
+            rot3ExtraBO: true,
+            stop1Short: false,
+            sets: [
+              { type: "WU", target: "12" },
+              { type: "WU", target: "10" },
+              { type: "TOP", target: "8-10" },
+              { type: "BO", target: "12-15" }
+            ]
+          },
+          {
+            id: "d6_e3",
+            name: "DB Bulgarian Split Squats",
+            scheme: "8-10/side, lean forward for glutes",
+            cues: "Slight forward torso lean, drive through front heel.",
+            rot3ExtraBO: false,
+            stop1Short: true,
+            sets: [
+              { type: "WORK", target: "8-10/side" },
+              { type: "WORK", target: "8-10/side" },
+              { type: "WORK", target: "8-10/side" }
+            ]
+          },
+          {
+            id: "d6_e4",
+            name: "DB Stiff-Leg Deadlift",
+            scheme: "10-12, 3-sec negative",
+            cues: "3-sec negative, soft knees, deep hamstring stretch.",
+            rot3ExtraBO: false,
+            stop1Short: true,
+            sets: [
+              { type: "WORK", target: "10-12 (3s neg)" },
+              { type: "WORK", target: "10-12 (3s neg)" },
+              { type: "WORK", target: "10-12 (3s neg)" }
+            ]
+          },
+          {
+            id: "d6_e5",
+            name: "Hack Squats",
+            scheme: "8-10, then 10-12",
+            cues: "Full depth, controlled eccentric, drive smoothly.",
+            rot3ExtraBO: false,
+            stop1Short: true,
+            sets: [
+              { type: "WORK", target: "8-10" },
+              { type: "WORK", target: "10-12" }
+            ]
+          },
+          {
+            id: "d6_e6",
+            name: "Adductor Machine",
+            scheme: "12-15 + drop set",
+            cues: "Pause briefly in stretch, squeeze hard at close.",
+            rot3ExtraBO: false,
+            stop1Short: false,
+            sets: [
+              { type: "DROP", target: "12-15 + drop" },
+              { type: "DROP", target: "12-15 + drop" }
+            ]
+          },
+          {
+            id: "d6_e7",
+            name: "Standing Calf Raises",
+            scheme: "12-15 to failure, 2-sec stretch",
+            cues: "2-sec pause in bottom stretch on every rep.",
+            rot3ExtraBO: false,
+            stop1Short: false,
+            sets: [
+              { type: "WORK", target: "12-15 (2s stretch)" },
+              { type: "WORK", target: "12-15 (2s stretch)" }
+            ]
+          }
+        ]
+      },
+      7: {
+        day: 7,
+        title: "Upper Body & Hamstrings",
+        focus: "Back Priority",
+        isMobility: false,
+        baseSets: 17,
+        exercises: [
+          {
+            id: "d7_e1",
+            name: "Machine High Row",
+            scheme: "1 warm-up, 1 top set (8-10), 1 back-off (10-12)",
+            cues: "Full overhead stretch, pull elbows down and back.",
+            rot3ExtraBO: false,
+            stop1Short: false,
+            sets: [
+              { type: "WU", target: "10-12" },
+              { type: "TOP", target: "8-10" },
+              { type: "BO", target: "10-12" }
+            ]
+          },
+          {
+            id: "d7_e2",
+            name: "DB Press (15° Incline)",
+            scheme: "1 warm-up, 1 top set (6-8), 1 back-off (10-12)",
+            cues: "Low incline (15°), deep stretch at bottom.",
+            rot3ExtraBO: false,
+            stop1Short: false,
+            sets: [
+              { type: "WU", target: "10" },
+              { type: "TOP", target: "6-8" },
+              { type: "BO", target: "10-12" }
+            ]
+          },
+          {
+            id: "d7_e3",
+            name: "Wide-Grip Cable Row (to upper chest)",
+            scheme: "10-12 to failure, squeeze shoulder blades",
+            cues: "Pull high to upper chest, squeeze shoulder blades together.",
+            rot3ExtraBO: false,
+            stop1Short: false,
+            sets: [
+              { type: "WORK", target: "10-12" },
+              { type: "WORK", target: "10-12" }
+            ]
+          },
+          {
+            id: "d7_e4",
+            name: "Machine Shoulder Press",
+            scheme: "8-10 to failure",
+            cues: "Control eccentric to ear level, press smoothly.",
+            rot3ExtraBO: false,
+            stop1Short: false,
+            sets: [
+              { type: "WORK", target: "8-10" },
+              { type: "WORK", target: "8-10" }
+            ]
+          },
+          {
+            id: "d7_e5",
+            name: "Seated Hamstring Curls",
+            scheme: "10-12, 10-12, then 10-12 w/ drop set",
+            cues: "Consistent tempo, full contraction on every rep.",
+            rot3ExtraBO: false,
+            stop1Short: false,
+            sets: [
+              { type: "WORK", target: "10-12" },
+              { type: "WORK", target: "10-12" },
+              { type: "DROP", target: "10-12 + drop" }
+            ]
+          },
+          {
+            id: "d7_e6",
+            name: "Cable Lateral Raises",
+            scheme: "12-15/side + partials to failure",
+            cues: "Cable at wrist height; finish with lengthened partials.",
+            rot3ExtraBO: false,
+            stop1Short: false,
+            sets: [
+              { type: "PART", target: "12-15 + partials" },
+              { type: "PART", target: "12-15 + partials" }
+            ]
+          },
+          {
+            id: "d7_e7",
+            name: "Rope Overhead Extensions",
+            scheme: "10-12 to failure",
+            cues: "Deep long-head tricep stretch behind head.",
+            rot3ExtraBO: false,
+            stop1Short: false,
+            sets: [
+              { type: "WORK", target: "10-12" },
+              { type: "WORK", target: "10-12" }
+            ]
+          }
+        ]
+      },
+      8: {
+        day: 8,
+        title: "Rest & Mobility",
+        focus: "Mobility Protocol (~30 min)",
+        isMobility: true,
+        baseSets: 16,
+        mobility: MOBILITY_PROTOCOL
+      }
+    };
+
+    const GUIDE_TERMS = [
+      { term: "8-Day Rotation (3 On, 1 Off)", desc: "Run Days 1–3, rest/mobility on Day 4, run Days 5–7, rest/mobility on Day 8. After Day 8, go straight back to Day 1 regardless of the day of the week." },
+      { term: "Priority", desc: "Glutes, hamstrings, and back are hit 3 times per rotation with the highest volume. Chest, quads, delts, and arms are trained enough to keep growing." },
+      { term: "Rest Periods", desc: "2–3 minutes on big compound lifts; 60–90 seconds on isolations and accessories. Every working set counts." },
+      { term: "Volume Ramp (Rotation 3+)", desc: "Run Rotations 1–2 as written. Starting on Rotation 3, automatically add 1 extra Back-Off set to the first two exercises on Days 1, 2, 5, and 6." },
+      { term: "Warm-Up Sets (WU)", desc: "Lighter sets that build up to your working weight. Never taken near failure." },
+      { term: "Top Set (TOP)", desc: "Your heaviest set. Hit the target rep range to failure; add weight once you reach the top of the rep range." },
+      { term: "Back-Off Set (BO)", desc: "Reduce the weight after your top set and take the higher rep range to failure." },
+      { term: "Rest-Pause Set (RP)", desc: "Go to failure, rest 15 seconds, go again to failure, rest 15 seconds, go one final time. All three mini-bouts count as 1 set." },
+      { term: "Drop / Double Drop (DROP / 2xDROP)", desc: "At the end of the set, drop the weight once (or twice for double drop) and keep going with zero rest." },
+      { term: "Partials (PART)", desc: "When full-range reps are gone, keep going with half reps in the stretched position until failure." },
+      { term: "To Failure & 1 RIR Rule", desc: "No more reps with good form. EXCEPTION: On Romanian Deadlifts, DB Stiff-Leg Deadlifts, Hack Squats, and Bulgarian Split Squats, STOP 1 REP SHORT (1 RIR)." }
+    ];
+
+    // =========================================================================
+    // 2. APP STATE & FIREBASE PERSISTENCE
+    // =========================================================================
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'jmf-leon-shen-tracker';
+
+    const state = {
+      activeTab: 'workout',
+      rotation: 1,
+      currentDay: 1,
+      sessionStartTime: Date.now(),
+      // Active draft for current day
+      draft: {}, // { [exerciseId]: { notes: "", sets: [ { type, target, weight, reps, done, isRot3Extra } ] } }
+      mobilityDraft: { checked: {}, steps: "" },
+      history: [], // Saved workout documents sorted newest first
+      selectedProgressExercise: "Neutral-Grip Lat Pulldown"
+    };
+
+    // Timer state
+    let timerSeconds = 0;
+    let timerRunning = false;
+    let timerInterval = null;
+    let audioCtx = null;
+
+    // =========================================================================
+    // 3. FIREBASE INITIALIZATION (STRICTLY FOLLOWING 3 MANDATORY RULES)
+    // =========================================================================
+    async function initFirebase() {
+      try {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+          return; // Graceful in-memory fallback if outside Firebase environment
+        }
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        auth = getAuth(app);
+
+        // RULE 3: Auth BEFORE any Firestore queries
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          currentUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
+        }
+
+        if (!currentUser) return;
+
+        // Load user profile state (rotation & currentDay)
+        const profileRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'profile', 'state');
+        const profileSnap = await getDoc(profileRef);
+        if (profileSnap.exists()) {
+          const data = profileSnap.data();
+          if (data.rotation) state.rotation = data.rotation;
+          if (data.currentDay) state.currentDay = data.currentDay;
+        }
+
+        // Listen to workout history collection (RULE 1 & RULE 2: simple collection query, sort in JS)
+        const workoutsCol = collection(db, 'artifacts', appId, 'users', currentUser.uid, 'workouts');
+        onSnapshot(workoutsCol, (snapshot) => {
+          const items = [];
+          snapshot.forEach((docSnap) => {
+            items.push({ id: docSnap.id, ...docSnap.data() });
+          });
+          // Sort newest first in JS memory
+          items.sort((a, b) => (b.completedAt || 0) - (a.completedAt || 0));
+          state.history = items;
+          // Refresh views with latest history / "Prev" values
+          renderAll();
+        }, (err) => {
+          console.error("Firestore history listener error:", err);
+        });
+
+        buildDraftForCurrentDay();
+        renderAll();
+      } catch (err) {
+        console.error("Firebase init error (falling back to in-memory):", err);
+      }
+    }
+
+    async function saveProfileState() {
+      if (!currentUser || !db) return;
+      try {
+        const profileRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'profile', 'state');
+        await setDoc(profileRef, {
+          rotation: state.rotation,
+          currentDay: state.currentDay,
+          updatedAt: Date.now()
+        }, { merge: true });
+      } catch (err) {
+        console.error("Error saving profile state:", err);
+      }
+    }
+
+    async function saveWorkoutToCloud(workoutRecord) {
+      if (!currentUser || !db) {
+        // In-memory fallback
+        state.history.unshift({ id: 'local_' + Date.now(), ...workoutRecord });
+        return;
+      }
+      try {
+        const workoutsCol = collection(db, 'artifacts', appId, 'users', currentUser.uid, 'workouts');
+        await addDoc(workoutsCol, workoutRecord);
+      } catch (err) {
+        console.error("Error saving workout:", err);
+        showToast("Saved locally (sync error)");
+      }
+    }
+
+    // =========================================================================
+    // 4. DRAFT & VOLUME RAMP LOGIC
+    // =========================================================================
+    function buildDraftForCurrentDay() {
+      const dayPlan = TRAINING_PLAN[state.currentDay];
+      state.sessionStartTime = Date.now();
+
+      if (dayPlan.isMobility) {
+        state.mobilityDraft = { checked: {}, steps: "" };
+        return;
+      }
+
+      const newDraft = {};
+      dayPlan.exercises.forEach((ex) => {
+        const sets = ex.sets.map((s) => ({
+          type: s.type,
+          target: s.target,
+          weight: "",
+          reps: "",
+          done: false,
+          isRot3Extra: false
+        }));
+
+        // Automatic Volume Ramp: Rotation 3+ adds 1 extra Back-Off set to first 2 exercises on Days 1, 2, 5, 6
+        if (state.rotation >= 3 && ex.rot3ExtraBO) {
+          sets.push({
+            type: "BO",
+            target: "10-12",
+            weight: "",
+            reps: "",
+            done: false,
+            isRot3Extra: true
+          });
+        }
+
+        newDraft[ex.id] = { notes: "", sets };
+      });
+      state.draft = newDraft;
+    }
+
+    function getPreviousSetDisplay(exerciseName, setIndex) {
+      // Find most recent saved workout containing this exercise
+      for (const session of state.history) {
+        if (session.isMobility || !session.exercises) continue;
+        const found = session.exercises.find((e) => e.name === exerciseName);
+        if (found && found.sets && found.sets[setIndex]) {
+          const s = found.sets[setIndex];
+          if (s.weight || s.reps) {
+            return `${s.weight || 0}×${s.reps || 0}`;
+          }
+        }
+      }
+      return "—";
+    }
+
+    // =========================================================================
+    // 5. SET BADGE STYLING
+    // =========================================================================
+    function getBadgeClass(type) {
+      switch (type) {
+        case 'WU': return 'bg-zinc-700/80 text-zinc-300 border-zinc-600';
+        case 'TOP': return 'bg-gold-500/20 text-gold-300 border-gold-500/50';
+        case 'BO': return 'bg-sky-500/20 text-sky-300 border-sky-500/40';
+        case 'RP': return 'bg-purple-500/20 text-purple-300 border-purple-500/40';
+        case 'DROP': return 'bg-orange-500/20 text-orange-300 border-orange-500/40';
+        case '2xDROP': return 'bg-rose-500/20 text-rose-300 border-rose-500/40';
+        case 'PART': return 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40';
+        default: return 'bg-obsidian-700 text-zinc-200 border-obsidian-600';
+      }
+    }
+
+    // =========================================================================
+    // 6. RENDERING VIEWS
+    // =========================================================================
+    function renderHeader() {
+      const dayPlan = TRAINING_PLAN[state.currentDay];
+      document.getElementById('header-rot-badge').textContent = `Rot ${state.rotation} • D${state.currentDay}`;
+      document.getElementById('header-subtitle').textContent = `Day ${state.currentDay}: ${dayPlan.title}`;
+    }
+
+    function renderWorkoutView() {
+      const container = document.getElementById('view-workout');
+      const dayPlan = TRAINING_PLAN[state.currentDay];
+
+      if (dayPlan.isMobility) {
+        renderMobilityView(container, dayPlan);
+        return;
+      }
+
+      // Calculate total sets & completed sets
+      let totalSets = 0;
+      let doneSets = 0;
+      let totalVol = 0;
+      Object.values(state.draft).forEach((exDraft) => {
+        exDraft.sets.forEach((s) => {
+          totalSets++;
+          if (s.done) {
+            doneSets++;
+            const w = parseFloat(s.weight) || 0;
+            const r = parseInt(s.reps, 10) || 0;
+            totalVol += w * r;
+          }
+        });
+      });
+
+      const pct = totalSets > 0 ? Math.round((doneSets / totalSets) * 100) : 0;
+      const isRampActive = state.rotation >= 3 && [1, 2, 5, 6].includes(state.currentDay);
+
+      let html = `
+        <!-- Day Hero Banner -->
+        <div class="rounded-3xl bg-obsidian-800 border border-obsidian-700 p-4 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-lg bg-gold-500/15 border border-gold-500/30 text-[10px] font-extrabold uppercase tracking-wider text-gold-300">Day ${dayPlan.day} of 8</span>
+                <span class="text-xs font-semibold text-zinc-400">Rotation ${state.rotation}</span>
+              </div>
+              <h1 class="text-xl font-black text-white mt-1">${dayPlan.title}</h1>
+              <p class="text-xs font-semibold text-gold-400">${dayPlan.focus} • ${dayPlan.exercises.length} Exercises • ${totalSets} Sets</p>
+            </div>
+            <div class="text-right">
+              <div class="text-lg font-black text-white tabular-nums">${doneSets}/${totalSets}</div>
+              <div class="text-[10px] font-bold uppercase text-zinc-400">${totalVol.toLocaleString()} lbs</div>
+            </div>
+          </div>
+
+          ${isRampActive ? `
+            <div class="px-3 py-2 rounded-xl bg-gold-500/10 border border-gold-500/30 flex items-center gap-2">
+              <span class="text-gold-400 text-sm">⚡</span>
+              <span class="text-[11px] font-bold text-gold-300">Rotation ${state.rotation} Volume Ramp Active: +1 Back-Off set added to Exercises 1 & 2.</span>
+            </div>
+          ` : ''}
+
+          <!-- Progress Bar -->
+          <div class="h-2 w-full rounded-full bg-obsidian-900 overflow-hidden">
+            <div class="h-full gold-gradient transition-all duration-300" style="width: ${pct}%"></div>
+          </div>
+        </div>
+      `;
+
+      // Render Each Exercise Card
+      dayPlan.exercises.forEach((ex, exIdx) => {
+        const exDraft = state.draft[ex.id];
+        if (!exDraft) return;
+
+        html += `
+          <div class="rounded-3xl bg-obsidian-800 border border-obsidian-700 overflow-hidden">
+            <div class="p-4 pb-3 border-b border-obsidian-700/70 space-y-1.5">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-lg bg-obsidian-700 text-gold-400 text-xs font-black flex items-center justify-center shrink-0">${exIdx + 1}</span>
+                  <h2 class="text-base font-extrabold text-white leading-tight">${ex.name}</h2>
+                </div>
+                ${ex.rot3ExtraBO && state.rotation >= 3 ? `
+                  <span class="px-2 py-0.5 rounded-lg bg-gold-500/20 border border-gold-500/40 text-[10px] font-extrabold text-gold-300 shrink-0">+1 Rot 3+ Set</span>
+                ` : ''}
+              </div>
+
+              <p class="text-[11px] font-medium text-zinc-400">${ex.scheme}</p>
+
+              <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+                ${ex.stop1Short ? `
+                  <span class="px-2 py-0.5 rounded-lg bg-rose-500/20 border border-rose-500/50 text-[10px] font-extrabold uppercase tracking-wide text-rose-300">⚠ STOP 1 REP SHORT / 1 RIR</span>
+                ` : ''}
+                <span class="text-[11px] text-amber-200/80 italic">${ex.cues}</span>
+              </div>
+            </div>
+
+            <!-- Set Table Header -->
+            <div class="grid grid-cols-12 gap-1.5 px-3 pt-2.5 pb-1 text-[10px] font-bold uppercase tracking-wider text-zinc-500 text-center">
+              <div class="col-span-3 text-left pl-1">Set / Target</div>
+              <div class="col-span-2">Prev</div>
+              <div class="col-span-3">lbs</div>
+              <div class="col-span-2">Reps</div>
+              <div class="col-span-2">Done</div>
+            </div>
+
+            <!-- Set Rows -->
+            <div class="px-2.5 pb-3 space-y-1.5">
+              ${exDraft.sets.map((s, sIdx) => {
+                const prevStr = getPreviousSetDisplay(ex.name, sIdx);
+                return `
+                  <div class="grid grid-cols-12 gap-1.5 items-center p-1.5 rounded-2xl border transition ${s.done ? 'set-done' : 'bg-obsidian-900/70 border-obsidian-700/60'}">
+                    <div class="col-span-3 flex flex-col items-start pl-1">
+                      <span class="px-1.5 py-0.5 rounded-md border text-[10px] font-extrabold ${getBadgeClass(s.type)}">${s.type}${s.isRot3Extra ? ' ★' : ''}</span>
+                      <span class="text-[10px] font-medium text-zinc-400 mt-0.5 leading-tight">${s.target}</span>
+                    </div>
+                    <div class="col-span-2 text-center text-[11px] font-semibold text-zinc-400 tabular-nums truncate">${prevStr}</div>
+                    <div class="col-span-3">
+                      <input
+                        type="number"
+                        inputmode="decimal"
+                        step="0.5"
+                        placeholder="0"
+                        value="${s.weight}"
+                        oninput="updateSetField('${ex.id}', ${sIdx}, 'weight', this.value)"
+                        class="w-full h-10 rounded-xl bg-obsidian-800 border border-obsidian-600 text-center text-sm font-bold text-white focus:outline-none focus:border-gold-400 tabular-nums"
+                      />
+                    </div>
+                    <div class="col-span-2">
+                      <input
+                        type="number"
+                        inputmode="numeric"
+                        placeholder="0"
+                        value="${s.reps}"
+                        oninput="updateSetField('${ex.id}', ${sIdx}, 'reps', this.value)"
+                        class="w-full h-10 rounded-xl bg-obsidian-800 border border-obsidian-600 text-center text-sm font-bold text-white focus:outline-none focus:border-gold-400 tabular-nums"
+                      />
+                    </div>
+                    <div class="col-span-2 flex justify-center">
+                      <button
+                        onclick="toggleSetDone('${ex.id}', ${sIdx})"
+                        class="w-10 h-10 rounded-xl flex items-center justify-center font-bold transition active:scale-90 ${s.done ? 'gold-gradient text-obsidian-950 shadow-md shadow-gold-500/25' : 'bg-obsidian-700 text-zinc-400'}"
+                        aria-label="Mark set complete"
+                      >
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+
+              <!-- Add Extra Set & Notes -->
+              <div class="pt-1.5 flex items-center gap-2">
+                <input
+                  type="text"
+                  placeholder="Exercise notes (seat pin, grip, tempo...)"
+                  value="${exDraft.notes.replace(/"/g, '&quot;')}"
+                  oninput="updateExerciseNotes('${ex.id}', this.value)"
+                  class="flex-1 h-9 px-3 rounded-xl bg-obsidian-900 border border-obsidian-700 text-xs text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-gold-500/60"
+                />
+                <button
+                  onclick="addExtraSet('${ex.id}')"
+                  class="h-9 px-3 rounded-xl bg-obsidian-700 text-xs font-bold text-gold-300 active:scale-95 shrink-0"
+                >+ Set</button>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      // Finish & Save Button
+      html += `
+        <div class="pt-2 pb-4">
+          <button onclick="promptFinishWorkout()" class="w-full py-4 rounded-2xl gold-gradient text-obsidian-950 font-black text-base tracking-wide shadow-xl shadow-gold-500/20 active:scale-[0.98] transition">
+            Finish & Save Day ${dayPlan.day} Workout
+          </button>
+        </div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function renderMobilityView(container, dayPlan) {
+      let totalItems = 0;
+      let checkedItems = 0;
+      dayPlan.mobility.forEach((sec) => {
+        sec.items.forEach((item) => {
+          totalItems++;
+          if (state.mobilityDraft.checked[item.id]) checkedItems++;
+        });
+      });
+      const pct = totalItems > 0 ? Math.round((checkedItems / totalItems) * 100) : 0;
+
+      let html = `
+        <div class="rounded-3xl bg-obsidian-800 border border-obsidian-700 p-4 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="px-2 py-0.5 rounded-lg bg-sky-500/15 border border-sky-500/30 text-[10px] font-extrabold uppercase tracking-wider text-sky-300">Day ${dayPlan.day} • Recovery</span>
+              <h1 class="text-xl font-black text-white mt-1">Rest & Mobility Protocol</h1>
+              <p class="text-xs font-semibold text-zinc-400">16 Movements • ~30 Minutes • Gym or Home</p>
+            </div>
+            <div class="text-right">
+              <div class="text-lg font-black text-sky-300 tabular-nums">${checkedItems}/${totalItems}</div>
+              <div class="text-[10px] font-bold uppercase text-zinc-400">Completed</div>
+            </div>
+          </div>
+          <div class="h-2 w-full rounded-full bg-obsidian-900 overflow-hidden">
+            <div class="h-full bg-gradient-to-r from-sky-400 to-gold-400 transition-all duration-300" style="width: ${pct}%"></div>
+          </div>
+          <p class="text-[11px] text-zinc-400">Move slow and breathe through every hold. Feel a stretch, never pain. Get your daily steps in on top of this.</p>
+        </div>
+
+        <!-- Daily Step Count Card -->
+        <div class="rounded-3xl bg-obsidian-800 border border-obsidian-700 p-4 flex items-center justify-between gap-3">
+          <div>
+            <div class="text-xs font-extrabold uppercase tracking-wider text-gold-400">Daily Steps</div>
+            <div class="text-[11px] text-zinc-400">Easy walk is perfect recovery</div>
+          </div>
+          <input
+            type="number"
+            inputmode="numeric"
+            placeholder="e.g. 10000"
+            value="${state.mobilityDraft.steps}"
+            oninput="updateMobilitySteps(this.value)"
+            class="w-32 h-11 px-3 rounded-xl bg-obsidian-900 border border-obsidian-600 text-right text-base font-extrabold text-white focus:outline-none focus:border-gold-400 tabular-nums"
+          />
+        </div>
+      `;
+
+      dayPlan.mobility.forEach((sec) => {
+        html += `
+          <div class="rounded-3xl bg-obsidian-800 border border-obsidian-700 overflow-hidden">
+            <div class="px-4 py-3 bg-obsidian-900/70 border-b border-obsidian-700">
+              <h2 class="text-xs font-black uppercase tracking-widest text-gold-400">${sec.section}</h2>
+            </div>
+            <div class="divide-y divide-obsidian-700/60">
+              ${sec.items.map((item) => {
+                const isChecked = !!state.mobilityDraft.checked[item.id];
+                return `
+                  <div class="p-3.5 flex items-center justify-between gap-3 ${isChecked ? 'bg-gold-500/5' : ''}">
+                    <button onclick="toggleMobilityItem('${item.id}')" class="flex items-start gap-3 text-left flex-1">
+                      <div class="w-6 h-6 mt-0.5 rounded-lg flex items-center justify-center shrink-0 transition ${isChecked ? 'gold-gradient text-obsidian-950' : 'bg-obsidian-700 border border-obsidian-600'}">
+                        ${isChecked ? '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+                      </div>
+                      <div>
+                        <div class="text-sm font-bold ${isChecked ? 'text-zinc-400 line-through' : 'text-white'}">${item.name}</div>
+                        <div class="text-xs text-zinc-400 mt-0.5">${item.sets} ${item.sets > 1 ? 'sets' : 'set'} × ${item.detail}</div>
+                      </div>
+                    </button>
+                    ${item.holdSec ? `
+                      <button onclick="startTimer(${item.holdSec}, '${item.name.replace(/'/g, '')}')" class="px-2.5 py-2 rounded-xl bg-sky-500/15 border border-sky-500/30 text-xs font-extrabold text-sky-300 shrink-0 active:scale-95">
+                        ⏱ ${item.holdSec}s
+                      </button>
+                    ` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="pt-2 pb-4">
+          <button onclick="promptFinishWorkout()" class="w-full py-4 rounded-2xl gold-gradient text-obsidian-950 font-black text-base tracking-wide shadow-xl shadow-gold-500/20 active:scale-[0.98] transition">
+            Complete Day ${dayPlan.day} Mobility & Advance
+          </button>
+        </div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function renderScheduleView() {
+      const container = document.getElementById('view-schedule');
+      let html = `
+        <div class="rounded-3xl bg-obsidian-800 border border-obsidian-700 p-4 flex items-center justify-between">
+          <div>
+            <div class="text-[10px] font-extrabold uppercase tracking-widest text-gold-400">3 On, 1 Off Cycle</div>
+            <h1 class="text-xl font-black text-white">8-Day Rotation</h1>
+            <p class="text-xs text-zinc-400 mt-0.5">Currently on <strong class="text-gold-300">Rotation ${state.rotation}</strong></p>
+          </div>
+          <button onclick="openModal('modal-rotation')" class="px-3.5 py-2 rounded-xl bg-obsidian-700 border border-gold-500/30 text-xs font-bold text-gold-300 active:scale-95">
+            Edit Rotation
+          </button>
+        </div>
+        <div class="space-y-2.5">
+      `;
+
+      for (let d = 1; d <= 8; d++) {
+        const plan = TRAINING_PLAN[d];
+        const isCurrent = d === state.currentDay;
+        const hasRamp = state.rotation >= 3 && [1, 2, 5, 6].includes(d);
+        const totalSets = plan.isMobility ? '16 moves' : `${plan.baseSets + (hasRamp ? 2 : 0)} sets`;
+
+        html += `
+          <button onclick="jumpToDay(${d})" class="w-full text-left p-4 rounded-3xl border transition active:scale-[0.99] flex items-center justify-between gap-3 ${isCurrent ? 'bg-gold-500/10 border-gold-500/60 shadow-lg shadow-gold-500/10' : 'bg-obsidian-800 border-obsidian-700'}">
+            <div class="flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-2xl flex flex-col items-center justify-center shrink-0 ${isCurrent ? 'gold-gradient text-obsidian-950' : (plan.isMobility ? 'bg-sky-500/15 text-sky-300 border border-sky-500/30' : 'bg-obsidian-700 text-zinc-200')}">
+                <span class="text-[9px] font-extrabold uppercase leading-none">Day</span>
+                <span class="text-lg font-black leading-none mt-0.5">${d}</span>
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-sm font-extrabold text-white">${plan.title}</span>
+                  ${isCurrent ? '<span class="px-1.5 py-0.5 rounded bg-gold-500/20 text-[9px] font-black uppercase text-gold-300">Current</span>' : ''}
+                </div>
+                <div class="text-xs text-zinc-400 mt-0.5">${plan.focus} • ${totalSets}${hasRamp ? ' (+2 Rot 3+)' : ''}</div>
+              </div>
+            </div>
+            <svg class="w-5 h-5 text-zinc-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        `;
+      }
+      html += `</div>`;
+      container.innerHTML = html;
+    }
+
+    function renderHistoryView() {
+      const container = document.getElementById('view-history');
+
+      // Gather unique exercise names for progression dropdown
+      const allExNames = [];
+      for (let d = 1; d <= 8; d++) {
+        if (!TRAINING_PLAN[d].isMobility) {
+          TRAINING_PLAN[d].exercises.forEach((e) => {
+            if (!allExNames.includes(e.name)) allExNames.push(e.name);
+          });
+        }
+      }
+
+      // Compute progression entries for selected exercise
+      const progEntries = [];
+      state.history.forEach((sess) => {
+        if (sess.isMobility || !sess.exercises) return;
+        const ex = sess.exercises.find((e) => e.name === state.selectedProgressExercise);
+        if (ex && ex.sets) {
+          let bestWeight = 0;
+          let bestReps = 0;
+          ex.sets.forEach((s) => {
+            const w = parseFloat(s.weight) || 0;
+            const r = parseInt(s.reps, 10) || 0;
+            if (w > bestWeight || (w === bestWeight && r > bestReps)) {
+              bestWeight = w;
+              bestReps = r;
+            }
+          });
+          if (bestWeight > 0 || bestReps > 0) {
+            progEntries.push({
+              date: new Date(sess.completedAt).toLocaleDateString(),
+              rot: sess.rotation,
+              weight: bestWeight,
+              reps: bestReps
+            });
+          }
+        }
+      });
+
+      let html = `
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h1 class="text-xl font-black text-white">History & Progress</h1>
+            <p class="text-xs text-zinc-400">${state.history.length} saved sessions</p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="exportHistory('csv')" class="px-3 py-2 rounded-xl bg-obsidian-800 border border-obsidian-700 text-xs font-bold text-zinc-200 active:scale-95">CSV</button>
+            <button onclick="exportHistory('json')" class="px-3 py-2 rounded-xl bg-obsidian-800 border border-obsidian-700 text-xs font-bold text-gold-300 active:scale-95">JSON</button>
+          </div>
+        </div>
+
+        <!-- Top-Set Progression Card -->
+        <div class="rounded-3xl bg-obsidian-800 border border-obsidian-700 p-4 space-y-3">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-gold-400">Top-Set Progression</div>
+          <select onchange="changeProgressExercise(this.value)" class="w-full h-11 px-3 rounded-xl bg-obsidian-900 border border-obsidian-600 text-sm font-bold text-white focus:outline-none focus:border-gold-400">
+            ${allExNames.map((name) => `<option value="${name.replace(/"/g, '&quot;')}" ${name === state.selectedProgressExercise ? 'selected' : ''}>${name}</option>`).join('')}
+          </select>
+          ${progEntries.length === 0 ? `
+            <p class="text-xs text-zinc-500 py-2">No logged sets for this exercise yet. Complete a workout to track progression.</p>
+          ` : `
+            <div class="space-y-1.5">
+              ${progEntries.slice(0, 6).map((p) => `
+                <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-obsidian-900/80 text-xs">
+                  <span class="text-zinc-400 font-medium">${p.date} • Rot ${p.rot}</span>
+                  <span class="font-extrabold text-gold-300 tabular-nums">${p.weight} lbs × ${p.reps} reps</span>
+                </div>
+              `).join('')}
+            </div>
+          `}
+        </div>
+
+        <!-- Past Sessions List -->
+        <div class="space-y-3">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-zinc-400 px-1">Recent Sessions</div>
+      `;
+
+      if (state.history.length === 0) {
+        html += `
+          <div class="rounded-3xl bg-obsidian-800 border border-obsidian-700 p-6 text-center space-y-2">
+            <div class="text-2xl">🏋️‍♂️</div>
+            <div class="text-sm font-bold text-white">No Workouts Saved Yet</div>
+            <p class="text-xs text-zinc-400">Log your sets on the Workout tab and tap "Finish & Save" to build your training log.</p>
+          </div>
+        `;
+      } else {
+        state.history.forEach((sess) => {
+          const dateStr = new Date(sess.completedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+          html += `
+            <div class="rounded-3xl bg-obsidian-800 border border-obsidian-700 p-4 space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="text-[10px] font-extrabold uppercase tracking-wider text-gold-400">Rot ${sess.rotation} • Day ${sess.day} • ${dateStr}</div>
+                  <div class="text-base font-extrabold text-white">${sess.title}</div>
+                </div>
+                <div class="text-right">
+                  ${sess.isMobility ? `
+                    <span class="px-2 py-1 rounded-lg bg-sky-500/15 text-xs font-bold text-sky-300">${sess.steps ? Number(sess.steps).toLocaleString() + ' steps' : 'Mobility'}</span>
+                  ` : `
+                    <div class="text-sm font-black text-white tabular-nums">${(sess.totalVolume || 0).toLocaleString()} lbs</div>
+                    <div class="text-[10px] font-semibold text-zinc-400">${sess.durationMin || 1} min</div>
+                  `}
+                </div>
+              </div>
+              ${!sess.isMobility && sess.exercises ? `
+                <div class="pt-1.5 border-t border-obsidian-700/60 space-y-1">
+                  ${sess.exercises.map((e) => {
+                    const doneCount = (e.sets || []).filter((s) => s.done).length;
+                    const best = (e.sets || []).reduce((acc, s) => {
+                      const w = parseFloat(s.weight) || 0;
+                      return w > acc.w ? { w, r: s.reps || 0 } : acc;
+                    }, { w: 0, r: 0 });
+                    return `
+                      <div class="flex items-center justify-between text-xs">
+                        <span class="text-zinc-300 truncate pr-2">${e.name}</span>
+                        <span class="text-zinc-400 font-semibold tabular-nums shrink-0">${doneCount} sets ${best.w > 0 ? `• Top ${best.w}×${best.r}` : ''}</span>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        });
+      }
+
+      html += `</div>`;
+      container.innerHTML = html;
+    }
+
+    function renderGuideView() {
+      const container = document.getElementById('view-guide');
+      let html = `
+        <div class="rounded-3xl bg-obsidian-800 border border-obsidian-700 p-4 space-y-1">
+          <div class="text-[10px] font-extrabold uppercase tracking-widest text-gold-400">Johnson Muscle Forge</div>
+          <h1 class="text-xl font-black text-white">How To Read This Plan</h1>
+          <p class="text-xs text-zinc-400">Quick-reference glossary for Leon Shen's 8-Day Rotation.</p>
+        </div>
+        <div class="space-y-2.5">
+          ${GUIDE_TERMS.map((g) => `
+            <div class="rounded-2xl bg-obsidian-800 border border-obsidian-700 p-4 space-y-1">
+              <div class="text-sm font-extrabold text-gold-300">${g.term}</div>
+              <p class="text-xs text-zinc-300 leading-relaxed">${g.desc}</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      container.innerHTML = html;
+    }
+
+    function renderAll() {
+      renderHeader();
+      renderWorkoutView();
+      renderScheduleView();
+      renderHistoryView();
+      renderGuideView();
+    }
+
+    // =========================================================================
+    // 7. USER INTERACTIONS (EXPOSED TO WINDOW)
+    // =========================================================================
+    window.updateSetField = function (exId, setIdx, field, value) {
+      if (state.draft[exId] && state.draft[exId].sets[setIdx]) {
+        state.draft[exId].sets[setIdx][field] = value;
+      }
+    };
+
+    window.updateExerciseNotes = function (exId, value) {
+      if (state.draft[exId]) state.draft[exId].notes = value;
+    };
+
+    window.toggleSetDone = function (exId, setIdx) {
+      const s = state.draft[exId]?.sets[setIdx];
+      if (!s) return;
+      s.done = !s.done;
+
+      // Auto-start rest timer when checking off a non-warm-up set
+      const autoTimer = document.getElementById('toggle-auto-timer')?.checked;
+      if (s.done && autoTimer && s.type !== 'WU') {
+        const secs = s.type === 'TOP' ? 120 : (s.type === 'RP' ? 15 : 90);
+        const label = s.type === 'TOP' ? 'Top Set Rest' : (s.type === 'RP' ? 'Rest-Pause' : 'Rest');
+        window.startTimer(secs, label);
+      }
+      renderWorkoutView();
+    };
+
+    window.addExtraSet = function (exId) {
+      if (!state.draft[exId]) return;
+      state.draft[exId].sets.push({
+        type: "WORK",
+        target: "Extra",
+        weight: "",
+        reps: "",
+        done: false,
+        isRot3Extra: false
+      });
+      renderWorkoutView();
+    };
+
+    window.toggleMobilityItem = function (itemId) {
+      state.mobilityDraft.checked[itemId] = !state.mobilityDraft.checked[itemId];
+      renderWorkoutView();
+    };
+
+    window.updateMobilitySteps = function (val) {
+      state.mobilityDraft.steps = val;
+    };
+
+    window.jumpToDay = function (dayNum) {
+      state.currentDay = dayNum;
+      buildDraftForCurrentDay();
+      saveProfileState();
+      switchTab('workout');
+      renderAll();
+      showToast(`Loaded Day ${dayNum}`);
+    };
+
+    window.changeProgressExercise = function (name) {
+      state.selectedProgressExercise = name;
+      renderHistoryView();
+    };
+
+    window.promptFinishWorkout = function () {
+      const dayPlan = TRAINING_PLAN[state.currentDay];
+      const nextDay = state.currentDay === 8 ? 1 : state.currentDay + 1;
+      const nextRot = state.currentDay === 8 ? state.rotation + 1 : state.rotation;
+
+      document.getElementById('confirm-title').textContent = `Save Day ${dayPlan.day}: ${dayPlan.title}?`;
+      document.getElementById('confirm-body').textContent = `This will save your session to History and advance you to Rotation ${nextRot}, Day ${nextDay} (${TRAINING_PLAN[nextDay].title}).`;
+
+      const okBtn = document.getElementById('btn-confirm-ok');
+      okBtn.onclick = async () => {
+        window.closeModal('modal-confirm');
+        await finishAndSaveWorkout();
+      };
+      window.openModal('modal-confirm');
+    };
+
+    async function finishAndSaveWorkout() {
+      const dayPlan = TRAINING_PLAN[state.currentDay];
+      const durationMin = Math.max(1, Math.round((Date.now() - state.sessionStartTime) / 60000));
+
+      let record;
+      if (dayPlan.isMobility) {
+        record = {
+          rotation: state.rotation,
+          day: state.currentDay,
+          title: dayPlan.title,
+          isMobility: true,
+          steps: state.mobilityDraft.steps || "",
+          checkedCount: Object.values(state.mobilityDraft.checked).filter(Boolean).length,
+          completedAt: Date.now(),
+          durationMin
+        };
+      } else {
+        let totalVolume = 0;
+        const exercises = dayPlan.exercises.map((ex) => {
+          const d = state.draft[ex.id];
+          const sets = (d?.sets || []).map((s) => {
+            if (s.done) {
+              totalVolume += (parseFloat(s.weight) || 0) * (parseInt(s.reps, 10) || 0);
+            }
+            return { type: s.type, target: s.target, weight: s.weight, reps: s.reps, done: s.done };
+          });
+          return { id: ex.id, name: ex.name, notes: d?.notes || "", sets };
+        });
+
+        record = {
+          rotation: state.rotation,
+          day: state.currentDay,
+          title: dayPlan.title,
+          focus: dayPlan.focus,
+          isMobility: false,
+          totalVolume,
+          durationMin,
+          exercises,
+          completedAt: Date.now()
+        };
+      }
+
+      await saveWorkoutToCloud(record);
+
+      // Advance 8-day rotation
+      if (state.currentDay === 8) {
+        state.currentDay = 1;
+        state.rotation += 1;
+      } else {
+        state.currentDay += 1;
+      }
+
+      await saveProfileState();
+      buildDraftForCurrentDay();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast(`Saved! Next up: Rot ${state.rotation} • Day ${state.currentDay}`);
+    }
+
+    // =========================================================================
+    // 8. TIMER & WEB AUDIO API CHIME
+    // =========================================================================
+    function playChime() {
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!audioCtx) audioCtx = new AudioContext();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        [880, 1174.66].forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.16);
+          gain.gain.setValueAtTime(0.001, now + i * 0.16);
+          gain.gain.exponentialRampToValueAtTime(0.25, now + i * 0.16 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.16 + 0.35);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + i * 0.16);
+          osc.stop(now + i * 0.16 + 0.38);
+        });
+      } catch (e) {
+        // Ignore audio errors if blocked
+      }
+    }
+
+    function updateTimerUI() {
+      const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+      const s = String(timerSeconds % 60).padStart(2, '0');
+      document.getElementById('timer-display').textContent = `${m}:${s}`;
+      document.getElementById('icon-timer-play').classList.toggle('hidden', timerRunning);
+      document.getElementById('icon-timer-pause').classList.toggle('hidden', !timerRunning);
+    }
+
+    window.startTimer = function (seconds, label = 'Rest Timer') {
+      timerSeconds = seconds;
+      document.getElementById('timer-label').textContent = label;
+      timerRunning = true;
+      clearInterval(timerInterval);
+      updateTimerUI();
+      timerInterval = setInterval(() => {
+        if (timerSeconds > 0) {
+          timerSeconds--;
+          updateTimerUI();
+          if (timerSeconds === 0) {
+            clearInterval(timerInterval);
+            timerRunning = false;
+            updateTimerUI();
+            playChime();
+            showToast(`⏱ ${label} Complete!`);
+          }
+        }
+      }, 1000);
+    };
+
+    window.adjustTimer = function (delta) {
+      timerSeconds = Math.max(0, timerSeconds + delta);
+      updateTimerUI();
+    };
+
+    window.resetTimer = function () {
+      clearInterval(timerInterval);
+      timerRunning = false;
+      timerSeconds = 0;
+      document.getElementById('timer-label').textContent = 'Rest Timer';
+      updateTimerUI();
+    };
+
+    document.getElementById('btn-timer-toggle').addEventListener('click', () => {
+      if (timerRunning) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        updateTimerUI();
+      } else {
+        window.startTimer(timerSeconds > 0 ? timerSeconds : 90, document.getElementById('timer-label').textContent);
+      }
+    });
+
+    document.getElementById('btn-timer-expand').addEventListener('click', () => {
+      document.getElementById('timer-presets-drawer').classList.toggle('hidden');
+    });
+
+    // =========================================================================
+    // 9. EXPORT CSV / JSON
+    // =========================================================================
+    window.exportHistory = function (format) {
+      if (state.history.length === 0) {
+        showToast("No history to export yet");
+        return;
+      }
+      let content = "";
+      let mime = "application/json";
+      let filename = `jmf-leon-shen-history.${format}`;
+
+      if (format === 'json') {
+        content = JSON.stringify(state.history, null, 2);
+      } else {
+        mime = "text/csv";
+        const rows = [["Date", "Rotation", "Day", "Title", "Exercise", "SetType", "Weight_lbs", "Reps", "Done"]];
+        state.history.forEach((sess) => {
+          const d = new Date(sess.completedAt).toISOString().split('T')[0];
+          if (sess.isMobility) {
+            rows.push([d, sess.rotation, sess.day, sess.title, "Mobility Protocol", "MOBILITY", "", sess.steps || "", "true"]);
+          } else if (sess.exercises) {
+            sess.exercises.forEach((ex) => {
+              (ex.sets || []).forEach((s) => {
+                rows.push([d, sess.rotation, sess.day, `"${sess.title}"`, `"${ex.name}"`, s.type, s.weight || 0, s.reps || 0, s.done]);
+              });
+            });
+          }
+        });
+        content = rows.map((r) => r.join(",")).join("\n");
+      }
+
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Exported ${filename}`);
+    };
+
+    // =========================================================================
+    // 10. NAVIGATION, MODALS & TOAST
+    // =========================================================================
+    function switchTab(tab) {
+      state.activeTab = tab;
+      ['workout', 'schedule', 'history', 'guide'].forEach((t) => {
+        document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        const active = btn.dataset.tab === tab;
+        btn.classList.toggle('text-gold-400', active);
+        btn.classList.toggle('text-zinc-400', !active);
+      });
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    document.querySelectorAll('.nav-btn').forEach((btn) => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    window.openModal = function (id) {
+      const el = document.getElementById(id);
+      if (id === 'modal-rotation') renderRotationModal();
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    };
+
+    window.closeModal = function (id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    };
+
+    function renderRotationModal() {
+      document.getElementById('modal-rot-val').textContent = state.rotation;
+      document.getElementById('modal-rot-ramp-note').textContent =
+        state.rotation >= 3 ? '⚡ Volume Ramp Active (+1 BO Set on D1, D2, D5, D6)' : 'Base Volume (Rotations 1–2)';
+
+      const grid = document.getElementById('modal-day-grid');
+      grid.innerHTML = [1, 2, 3, 4, 5, 6, 7, 8].map((d) => `
+        <button onclick="selectModalDay(${d})" class="py-2.5 rounded-xl text-xs font-extrabold transition ${d === state.currentDay ? 'gold-gradient text-obsidian-950' : 'bg-obsidian-700 text-zinc-200'}">
+          Day ${d}
+        </button>
+      `).join('');
+    }
+
+    window.stepRotation = function (delta) {
+      state.rotation = Math.max(1, state.rotation + delta);
+      buildDraftForCurrentDay();
+      saveProfileState();
+      renderRotationModal();
+      renderAll();
+    };
+
+    window.selectModalDay = function (d) {
+      state.currentDay = d;
+      buildDraftForCurrentDay();
+      saveProfileState();
+      renderRotationModal();
+      renderAll();
+    };
+
+    document.getElementById('btn-open-rotation-modal').addEventListener('click', () => window.openModal('modal-rotation'));
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    // =========================================================================
+    // 11. BOOTSTRAP
+    // =========================================================================
+    buildDraftForCurrentDay();
+    renderAll();
+    initFirebase();
+  </script>
+</body>
+</html>
